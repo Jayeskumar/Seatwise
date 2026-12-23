@@ -1,5 +1,9 @@
 # Seatwise
 
+[Open the prototype](https://jayeskumar.github.io/Seatwise/) · [Watch the demo](https://jayeskumar.github.io/Seatwise/demo.mp4)
+
+Silent walkthrough of the demo hall. The controls change a mock seating plan without booking seats. Created with Codex.
+
 Run `node serve_site.mjs . --port 8791` in this directory with Node.js 20 or later. Open http://127.0.0.1:8791/. Run `node test.mjs` for 96 configurations and the version-conflict checks.
 
 Use the three-person default. Pick **Best available**. The map highlights A1, A2 and A3. Click A2 to mark it occupied. The count drops to zero. The planner keeps the access requirements intact. Click A2 again to restore the original choice. The anonymous demo never books seats.
