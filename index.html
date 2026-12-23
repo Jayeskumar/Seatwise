@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seatwise · Plan the room</title><link rel="stylesheet" href="assistant.css">
+<style>
+*{box-sizing:border-box}body{background:#eff2f2;color:#1c2734;font:16px/1.5 system-ui;margin:auto;max-width:1150px;padding:24px}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header b{font-size:25px;letter-spacing:-1px}header{border-bottom:1px solid #c6d1db;padding-bottom:15px}a{color:#18514c}h1{font-size:clamp(35px,5vw,56px);letter-spacing:-2px;line-height:1.1;margin:26px 0 10px}h2{margin:0 0 10px;font-size:22px}main{display:grid;grid-template-columns:1.35fr 1fr;gap:25px;margin:22px 0}section,.panel{padding:25px;background:white;border-radius:19px}label{display:block;margin:13px 0}button,select{font:inherit;cursor:pointer;color:inherit;background:#fff;border:1px solid #b8c8d1;padding:9px;border-radius:9px}select{margin-left:10px}button:focus-visible,select:focus-visible{outline:4px solid #f7804b}button:hover{border-color:#096859}input{accent-color:#096859;width:18px;height:18px;vertical-align:middle}.stage{border-top:4px solid #536479;border-radius:50%;text-align:center;margin:25px 0 5px;color:#536479;letter-spacing:5px}#grid{display:grid;grid-template-columns:repeat(4,1fr) .66fr repeat(4,1fr);gap:7px;margin:20px 0}#grid button{padding:0;aspect-ratio:1;font-size:14px;font-weight:600;background:#edf2f7;border:1px solid transparent}#grid button.bay{border:2px dashed #207b78}#grid button.used{background:#dde1e4;text-decoration:line-through;color:#5b6574}#grid button.pick{background:#075d54;color:white}#grid button:hover{border-color:#203f40}#options button{display:block;width:100%;text-align:left;padding:14px;margin:9px 0;background:#eef5f2;border:1px solid #b7d8cd}#options button.chosen{background:#075d54;color:white}#feedback{font-weight:600;color:#075d54;min-height:24px}small{font-size:14px}hr{border:0;border-top:1px solid #dfe5e8;margin:23px 0}.assistant{margin:22px 0}@media(max-width:820px){main{display:block}section{margin:12px 0;padding:14px}body{padding:12px}#grid{gap:4px}#grid button{font-size:12px}}
+</style>
+<header><b>◩ Seatwise</b><small>DEMO HALL &nbsp; / &nbsp; 48 POSITIONS</small><a href="#assistant">Ask the seat planner ↓</a></header>
+<h1>Keep the group together.</h1>Find adjacent places without splitting a party across an aisle. No names or booking required.
+<main><section><div class="bar"><h2>Room map</h2><button id="reset">Reset room</button></div>
+<div class="stage">STAGE</div><div id="grid"></div>
+<small>Dashed = wheelchair bay &nbsp; · &nbsp; Crossed out = taken<br>Rows A and F have step-free access in this example.</small><hr>
+<b>Test a change</b><p>Press any seat to toggle occupancy. Try marking A2 taken, then look at what happens to a party of three.</p>
+<div id="feedback" role="status" aria-live="polite"></div></section>
+<section><h2>Group needs</h2>
+<div class="bar"><label>People<select id="count"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label>
+<label>Prefer<select id="zone"><option value="front">Front</option><option value="middle">Middle</option><option value="back">Back</option></select></label></div>
+<label><input id="bay" type="checkbox" checked> Include one wheelchair bay in the total</label>
+<label><input id="step" type="checkbox" checked> Step-free row</label>
+<label><input id="aisle" type="checkbox"> Aisle seat in addition to any bay</label>
+<hr><h2 id="quantity"></h2><div id="options"></div>
+<small id="reason"></small></section></main>
+<section class="panel"><h2>Try a local command</h2><small>The offline planner understands “best”, “next” and “why”. It runs without an AI key.</small>
+<div class="bar" style="margin:14px 0"><button id="best">Best available</button><button id="next">Next option</button><button id="why">Why these results?</button></div><div id="answer" role="status"></div></section>
+<section class="assistant" id="assistant"><h2>Ask the seat planner</h2><p>Try “Which step-free group fits, and why? Highlight the best one.” The AI can read this example map and preview a choice. It cannot reserve seats.</p>
+<small>Optional model connection. Your messages and requested demo map data go to your selected provider, which may charge for use. Use fictional details only. The local planner above stays available without a connection.</small>
+<p id="assistant-status" role="status">Loading browser runtime…</p><div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div></section>
+<footer><a href="agent-manifest.json">Manifest</a> · <a href="seatwise.network.json">Agent definition</a> · Illustrative venue. Confirm access with the venue before booking.</footer>
+<script type="module" src="site.js"></script><script src="html2canvas.min.js"></script><script type="module" src="export.js"></script></html>
+

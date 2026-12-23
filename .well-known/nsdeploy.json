@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "seatwise",
+      "front_man": "hall_guide",
+      "aliases": [
+        "seatwise",
+        "hall_guide"
+      ],
+      "url": "seatwise"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,1 @@
+{"name":"seatwise-demo","type":"module","private":true,"scripts":{"test":"node test.mjs","start":"node serve_site.mjs . --port 8791"}}

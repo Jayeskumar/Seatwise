@@ -1,0 +1,75 @@
+{
+  "brand": "Seatwise Assistant",
+  "networks": [
+    {
+      "name": "seatwise",
+      "front_man": "hall_guide",
+      "hocon": "./seatwise.network.json",
+      "description": "Find adjacent positions for a group and explain every exclusion.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which group fits? Highlight the best one."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "seatwise",
+    "front_man": "hall_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#2563eb"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "seatwise",
+        "front_man": "hall_guide",
+        "aliases": [
+          "seatwise",
+          "hall_guide"
+        ],
+        "url": "seatwise"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_room",
+      "preview_group"
+      
+    ]
+  }
+}
+

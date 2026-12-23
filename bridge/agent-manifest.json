@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "seatwise"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}
