@@ -10,7 +10,7 @@ Use the three-person default. Pick **Best available**. The map highlights A1, A2
 
 ## How it works
 
-The planner enumerates contiguous groups on each side of a central aisle. Occupancy, step-free access, bay count and aisle needs are hard constraints. Among valid results, row preference and centrality determine order. The browser runtime loads agent-manifest.json and seatwise.network.json. Its guide uses read_room to see a fresh plan, then preview_group to highlight a particular group if the map version still matches. Only the local page can run those two actions. Other websites can discover the manifest. No cross-site writes are enabled.
+The planner enumerates contiguous groups on each side of a central aisle. Occupancy, step-free access, bay count and aisle needs are hard constraints. Among valid results, row preference and centrality determine order. The browser runtime loads agent-manifest.json and seatwise.network.json. Its guide uses read_room to see a fresh plan, then preview_group to highlight a particular group if the map version still matches. When it highlights a group, the page scrolls up to the map so the highlight is in view. Only the local page can run those two actions. Other websites can discover the manifest. No cross-site writes are enabled.
 
 The prototype needs a visitor-selected model for free-form chat. The deterministic controls work offline once the app loads. Test with synthetic room data. A configured provider may process the demo context and charge for inference. No provider key is distributed. The PNG export excludes chat and settings. This is a fictional room. The venue would need to confirm its own access map.
 

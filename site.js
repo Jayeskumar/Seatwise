@@ -35,7 +35,14 @@ for(const id of ids)el(id).onchange=()=>{
  el('answer').textContent='';draw();
 };
 el('reset').onclick=()=>location.reload();
-document.addEventListener('seatwise-change',()=>{el('answer').textContent='';draw()});
+// The chat sits far below the map. When the agent highlights a group, scroll just enough
+// to show the map from the stage line down to the preview line, so the highlight is seen.
+function showMap(){
+ const top=document.querySelector('.stage').getBoundingClientRect().top-16,bottom=el('feedback').getBoundingClientRect().bottom+16;
+ const d=top<0?top:bottom>innerHeight?Math.min(bottom-innerHeight,top):0;
+ if(Math.abs(d)>1)scrollBy({top:d,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+}
+document.addEventListener('seatwise-change',()=>{el('answer').textContent='';draw();showMap()});
 draw();
 try{
  const {boot}=await import('./runtime/index.js');
