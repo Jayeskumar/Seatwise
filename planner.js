@@ -35,6 +35,11 @@ export function explain(excluded){
  return 'Each block is checked once and counted under the first rule it fails: '+
     Object.entries(reasons).map(([k,label])=>label+' '+(excluded[k]||0)).join(', ')+'. No block crosses the aisle.';
 }
+// "Next option" only has something to show when two or more groups match.
+export function optionNote(n){
+ if(n>1)return 'Next option steps through all '+n+' matching groups.';
+ return (n===1?'Only one group fits':'No group fits')+' these needs, so there is no next option.';
+}
 export function createPlanner(){
  let q={...settings},taken=[...initial],version=1,pick=null;
  const read=()=>({version,request:{...q},occupied:[...taken],selected:pick?.ids.slice()||[],...search(q,taken)});

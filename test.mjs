@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {initial,rows,search,seats,createPlanner,explain,reasons} from './planner.js';
+import {initial,rows,search,seats,createPlanner,explain,optionNote,reasons} from './planner.js';
 import {registerActions} from './site-actions.js';
 let n=0;
 for(let count=1;count<=4;count++)for(const zone of ['front','back','middle'])for(const bay of [false,true])for(const step of [false,true])for(const aisle of [false,true]){
@@ -30,4 +30,9 @@ assert.deepEqual(Object.keys(first.excluded),Object.keys(reasons));
 const why=explain(first.excluded);
 assert.match(why,/seat taken \d+, not step-free \d+, wrong bay count \d+, no aisle seat \d+\./);
 assert(!/level/.test(why));
-console.log(n,'configurations, stale maps, empty results, invalid requests, both tools and the plain-language reasons passed');
+// The default needs leave exactly one group, so the page turns Next option off and says why.
+assert.equal(first.results.length,1);
+assert.equal(optionNote(1),'Only one group fits these needs, so there is no next option.');
+assert.equal(optionNote(0),'No group fits these needs, so there is no next option.');
+assert.equal(optionNote(3),'Next option steps through all 3 matching groups.');
+console.log(n,'configurations, stale maps, empty results, invalid requests, both tools, the plain-language reasons and the next-option note passed');

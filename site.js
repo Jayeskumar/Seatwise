@@ -1,4 +1,4 @@
-import {planner,seats,explain} from './planner.js';
+import {planner,seats,explain,optionNote} from './planner.js';
 const el=id=>document.getElementById(id);
 const button=(label,fn)=>{const b=document.createElement('button'); b.textContent=label;b.onclick=fn;return b};
 const ids=['count','zone','bay','step','aisle'];
@@ -22,6 +22,7 @@ function draw(){
   b.classList.toggle('chosen',r.ids.join()==selected.join());list.append(b);
  });
  el('reason').textContent=results.length?'Closest row first, then nearest the center. Showing up to three.':'No group fits all needs. Check the map with the venue. No requirement was dropped.';
+ el('next').disabled=results.length<2;el('next-hint').textContent=optionNote(results.length);
  for (const id of ['best','next','why'])el(id).onclick=()=>{
   if(id==='why'){el('answer').textContent=explain(excluded);return}
   if(!results.length){el('answer').textContent='No compatible group. The request stays intact.';return}
