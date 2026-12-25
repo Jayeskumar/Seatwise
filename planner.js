@@ -10,14 +10,14 @@ export const settings={count:3,bay:true,step:true,aisle:false,zone:'front'};
 export function search(q,taken=initial){
  if (!Number.isInteger(q.count)||q.count<1||q.count>4||!['front','back','middle'].includes(q.zone) ||
     ['bay','step','aisle'].some(k=>typeof q[k]!=='boolean'))throw new Error('Use 1–4 people, a front, middle or back preference and explicit access needs.');
- const excluded={occupied:0,level:0,bay:0,aisle:0};
+ const excluded={occupied:0,notStepFree:0,bay:0,aisle:0};
  const results=[];
  for(let i=0;i<seats.length;i++){
     const first=seats[i];
     if(first.j%4+q.count>4)continue;
     const block=seats.slice(i,i+q.count);
     if(block.some(s=>taken.includes(s.id))){excluded.occupied++;continue}
-    if(q.step&&!first.level){excluded.level++;continue}
+    if(q.step&&!first.level){excluded.notStepFree++;continue}
     if(block.filter(s=>s.bay).length!==Number(q.bay)){excluded.bay++;continue}
     if(q.aisle&&!block.some(s=>s.aisle&&!s.bay)){excluded.aisle++;continue}
     const ids=block.map(s=>s.id);
@@ -28,6 +28,12 @@ export function search(q,taken=initial){
  }
  results.sort((a,b)=>a.rank-b.rank||a.ids[0].localeCompare(b.ids[0]));
  return {results,excluded};
+}
+// Plain-language names for the exclusion counts, in the order the rules are checked.
+export const reasons={occupied:'seat taken',notStepFree:'not step-free',bay:'wrong bay count',aisle:'no aisle seat'};
+export function explain(excluded){
+ return 'Each block is checked once and counted under the first rule it fails: '+
+    Object.entries(reasons).map(([k,label])=>label+' '+(excluded[k]||0)).join(', ')+'. No block crosses the aisle.';
 }
 export function createPlanner(){
  let q={...settings},taken=[...initial],version=1,pick=null;

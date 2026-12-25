@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
-import {initial,search,seats,createPlanner} from './planner.js';
+import {initial,rows,search,seats,createPlanner,explain,reasons} from './planner.js';
 import {registerActions} from './site-actions.js';
 let n=0;
 for(let count=1;count<=4;count++)for(const zone of ['front','back','middle'])for(const bay of [false,true])for(const step of [false,true])for(const aisle of [false,true]){
- const {results}=search({count,zone,bay,step,aisle});
+ const {results,excluded}=search({count,zone,bay,step,aisle});
+ // Every block is either a result or counted under exactly one exclusion reason.
+ assert.equal(Object.values(excluded).reduce((a,b)=>a+b,0)+results.length,rows.length*2*(5-count));
  for(const row of results){
   assert.equal(row.ids.length,count);
   const s=row.ids.map(id=>seats.find(x=>x.id===id));
@@ -24,4 +26,8 @@ assert.throws(()=>p.update({...first.request,count:10}));
 const a={};registerActions({register:t=>a[t.name]=t});
 assert.deepEqual(a.read_room.execute().request,first.request);
 assert(!a.preview_group.execute({ids:['F4'],version:0}).ok);
-console.log(n,'configurations, stale maps, empty results, invalid requests and both tools passed');
+assert.deepEqual(Object.keys(first.excluded),Object.keys(reasons));
+const why=explain(first.excluded);
+assert.match(why,/seat taken \d+, not step-free \d+, wrong bay count \d+, no aisle seat \d+\./);
+assert(!/level/.test(why));
+console.log(n,'configurations, stale maps, empty results, invalid requests, both tools and the plain-language reasons passed');
